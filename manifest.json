@@ -1,0 +1,31 @@
+{
+  "name": "code",
+  "description": "Edits source files using an LLM.\n\nDirect mode: edit one file — provide 'file' + 'instruction'. Executes immediately.\n\nProject mode (two-stage — ALWAYS follow both steps):\n  STEP 1: Call with 'project' + 'goal' (no 'confirmed'). Returns a plan listing which files will be changed and how. Show this plan to the user and ask for confirmation.\n  STEP 2: Once the user approves, call again with the same 'project' + 'goal' AND 'confirmed: true'. This runs in the background and sends Telegram progress updates per file.\n\nNever skip STEP 1. Never set confirmed=true without user approval.",
+  "version": "0.3.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string",
+        "description": "Absolute path to a single file to edit (direct mode)"
+      },
+      "instruction": {
+        "type": "string",
+        "description": "Edit instruction for direct mode (e.g. 'replace pseudo-umlauts ae→ä, oe→ö, ue→ü')"
+      },
+      "project": {
+        "type": "string",
+        "description": "Absolute path to the project directory (project mode)"
+      },
+      "goal": {
+        "type": "string",
+        "description": "High-level task description (e.g. 'Fix German umlauts on the Journal page')"
+      },
+      "confirmed": {
+        "type": "boolean",
+        "description": "Project mode only. false (default) = return plan for user review. true = execute edits in background (only set after user explicitly approves the plan)."
+      }
+    }
+  },
+  "env": ["TORII_OPENROUTER_API_KEY", "TORII_CODE_MODEL", "TORII_TELEGRAM_TOKEN"]
+}
